@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Котик и любовь</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe4e1; /* нежный розовый фон */
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    img#cat-image {
+      width: 200px;
+      height: auto;
+      margin-bottom: 25px;
+      transition: transform 0.3s;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      transition: all 0.2s;
+    }
+
+    #btn-yes {
+      background-color: #ff6b6b; /* красный */
+    }
+    #btn-no {
+      background-color: #4ecdc4; /* бирюзовый */
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Эффект убегания кнопки "Нет" */
+    #btn-no.moving {
+      position: fixed;
+      z-index: 10;
+      animation: randomMove 0.6s infinite ease-in-out;
+    }
+
+    @keyframes randomMove {
+      0%   { top: 20vh; left: 10vw; transform: rotate(0deg); }
+      25%  { top: 70vh; left: 80vw; transform: rotate(-10deg); }
+      50%  { top: 40vh; left: 20vw; transform: rotate(15deg); }
+      75%  { top: 90vh; left: 50vw; transform: rotate(-5deg); }
+      100% { top: 30vh; left: 70vw; transform: rotate(20deg); }
+    }
+
+    /* Экран после "Да" */
+    .hidden {
+      display: none !important;
+    }
+
+    #happy-screen {
+      text-align: center;
+    }
+
+    img#happy-cat {
+      width: 220px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="initial-screen">
+    <h1>Ты меня любишь?</h1>
+    <!-- Грустный котик (можно заменить на свою картинку) -->
+    <div class="buttons">
+      <button id="btn-yes">Да</button>
+      <button id="btn-no">Нет</button>
+    </div>
+  </div>
+
+  <div id="happy-screen" class="hidden">
+    <!-- Радостный котик (можно заменить) -->
+    <h1 style="color: #ff6b6b;">Я так и знал! Я тоже люблю тебя ❤️</h1>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+    const initialScreen = document.getElementById('initial-screen');
+    const happyScreen = document.getElementById('happy-screen');
+
+    btnNo.addEventListener('click', () => {
+      btnNo.classList.add('moving');
+      // Чтобы кнопка не могла быть нажата снова, пока убегает
+      btnNo.style.pointerEvents = 'none';
+      setTimeout(() => {
+        btnNo.style.pointerEvents = 'auto';
+      }, 100);
+    });
+
+    btnYes.addEventListener('click', () => {
+      btnNo.classList.remove('moving');
+      initialScreen.classList.add('hidden');
+      happyScreen.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
